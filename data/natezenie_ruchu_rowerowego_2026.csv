@@ -1,0 +1,92 @@
+point_number,name,survey_type,measurement_area,latitude,longitude,estimated_daily_traffic,morning_peak_hour,morning_peak_count,afternoon_peak_hour,afternoon_peak_count
+1,Zatylna przy Wybrzeżu Puckim,pomiar jednodniowy,Kordon Śródmieścia,52.2628599990873,21.013274,1026,7.00-8.00,51,17.30-18.30,134
+10,Bora-Komorowskiego przy Skalskiego,pomiar jednodniowy,Kordon Śródmieścia,52.225830999087,21.075506,1414,7.15-8.15,123,17.30-18.30,141
+11_1,Wał Miedzeszyński przy Afrykańskiej (płd.),pomiar jednodniowy,Kordon Śródmieścia,52.221786999087,21.070752,755,7.45-8.45,72,16.30-17.30,80
+11_2,Wał Miedzeszyński przy Afrykańskiej (płn.),pomiar jednodniowy,Kordon Śródmieścia,52.2214389990869,21.0707010000001,1005,7.45-8.45,92,16.15-17.15,108
+12,Czerniakowska przy Suligowskiego,pomiar dwudniowy,Kordon Śródmieścia,52.2131089990869,21.046796,7147,7.30-8.30,569,16.30-17.30,734
+13_1,Al. Ujazdowskie/al. Szucha przy Agrykoli (wsch.),pomiar dwudniowy,Kordon Śródmieścia,52.218552999087,21.025617,1047,8.00-9.00,99,16.00-17.00,109
+13_2,Al. Ujazdowskie/al. Szucha przy Agrykoli,pomiar dwudniowy,Kordon Śródmieścia,52.218823123115,21.0251709617126,3023,8.00-9.00,274,16.15-17.15,330
+14_1,al. Niepodległości przy Batorego (zach.),pomiar jednodniowy,Kordon Śródmieścia,52.2108827113293,21.0064749699981,1357,7.30-8.30,97,16.45-17.45,151
+14_2,al. Niepodległości przy Batorego (wsch.),pomiar jednodniowy,Kordon Śródmieścia,52.2109204097177,21.0072952704223,2274,8.00-9.00,190,16.30-17.30,248
+15,św. Andrzeja Boboli przy Rostafińskich,pomiar dwudniowy,Kordon Śródmieścia,52.2065739990868,20.9991109999999,6640,7.45-8.45,671,16.45-17.45,638
+16,Pole Mokotowskie przy Żwirki i Wigury,pomiar dwudniowy/pomiar weekendowy,Kordon Śródmieścia,52.2104819990868,20.988418,7534,7.45-8.45,676,16.15-17.15,741
+17_1,Wawelska przy Pomniku Lotnika (płd.),pomiar jednodniowy,Kordon Śródmieścia,52.2165959990869,20.990477,419,8.00-9.00,45,17.00-18.00,50
+17_2,Wawelska przy Pomniku Lotnika (płn.),pomiar jednodniowy,Kordon Śródmieścia,52.216239999087,20.990967,445,7.15-8.15,33,16.30-17.30,55
+18_1,Koszykowa przy Raszyńskiej,pomiar jednodniowy,Kordon Śródmieścia,52.223773999087,20.9907319999999,1681,7.30-8.30,171,16.15-17.15,167
+18_2,Nowogrodzka przy Koszykowej,pomiar jednodniowy,Kordon Śródmieścia,52.224001999087,20.9906829999999,1071,7.15-8.15,102,16.00-17.00,119
+19,Al. Jerozolimskie przy PKP Ochota,pomiar jednodniowy,Kordon Śródmieścia,52.225660999087,20.9923959999999,1507,7.45-8.45,100,16.45-17.45,165
+2,Jagiellońska przy rondzie Starzyńskiego (płn.),pomiar jednodniowy,Kordon Śródmieścia,52.2643859990874,21.021256,1512,7.15-8.15,129,16.30-17.30,150
+20,Towarowa przy Al. Jerozolimskich,pomiar dwudniowy,Kordon Śródmieścia,52.225426999087,20.988612,9330,8.00-9.00,879,16.30-17.30,917
+21,Powązkowska przy Okopowej,pomiar jednodniowy,Kordon Śródmieścia,52.2533319990872,20.980467,3433,7.45-8.45,336,16.15-17.15,349
+22_1,al. Jana Pawła II przy al. Wojska Polskiego (wsch.),pomiar jednodniowy,Kordon Śródmieścia,52.2617519990873,20.979884,2312,7.45-8.45,202,16.45-17.45,240
+22_2,al. Jana Pawła II przy Broniewskiego (zach.),pomiar jednodniowy,Kordon Śródmieścia,52.2618159990873,20.9804960000001,2838,7.30-8.30,193,17.00-18.00,307
+23_1,Mickiewicza przy gen. Zajączka (wsch.),pomiar jednodniowy,Kordon Śródmieścia,52.2610299990873,20.993675,1060,8.00-9.00,88,17.00-18.00,106
+23_2,Mickiewicza przy gen. Zajączka (zach.),pomiar jednodniowy,Kordon Śródmieścia,52.2610819990873,20.9940480000001,836,7.15-8.15,70,16.00-17.00,89
+24,Wybrzeże Gdańskie + Bulwary przy Moście Gdańskim,pomiar weekendowy,Kordon Śródmieścia,52.2598869990873,21.008184,5698,7.45-8.45,306,18.00-19.00,702
+25_1,al. Jana Pawła II przy Grzybowskiej,pomiar dwudniowy,pozostałe,52.2362989990871,20.997007,5309,7.45-8.45,425,16.00-17.00,571
+25_2,Grzybowska przy al. Jana Pawła II,pomiar jednodniowy,pozostałe,52.2360579990871,20.9977779999999,1290,7.30-8.30,126,16.30-17.30,136
+26_1,Marszałkowska przy Świętokrzyskiej,pomiar jednodniowy,pozostałe,52.2353429990871,21.009258,6055,8.00-9.00,427,16.30-17.30,682
+26_2,Świętokrzyska przy Marszałkowskiej,pomiar jednodniowy,pozostałe,52.2356329990871,21.008265,3500,8.00-9.00,247,16.30-17.30,393
+27_1,Bulwary przy Wilanowskiej,pomiar dwudniowy,pozostałe,52.2312079990871,21.040975,6398,7.30-8.30,406,17.15-18.15,702
+27_2,Wioślarska przy Wilanowskiej,pomiar dwudniowy,pozostałe,52.2313839990871,21.041962,1699,8.00-9.00,123,18.00-19.00,212
+28,Marszałkowska przy pl. Konstytucji,pomiar jednodniowy,pozostałe,52.223491999087,21.015526,3740,8.00-9.00,262,16.30-17.30,417
+29,Puławska przy Domaniewskiej,pomiar jednodniowy,pozostałe,52.1836039990867,21.023623,3398,8.00-9.00,312,16.15-17.15,336
+3,św. Wincentego przy Odrowąża,pomiar jednodniowy,Kordon Śródmieścia,52.2690769990874,21.0383080000001,731,7.00-8.00,62,16.45-17.45,83
+30,al. KEN przy Ciszewskiego,pomiar dwudniowy,pozostałe,52.1541529990864,21.037958,3618,7.30-8.30,238,17.45-18.45,429
+31,Wybrzeże Szczecińskie przy moście Świętokrzyskim,pomiar dwudniowy,pozostałe,52.2442249990872,21.0367630000001,3235,7.15-8.15,168,18.00-19.00,363
+32,al. Prymasa Tysiąclecia przy Kasprzaka,pomiar jednodniowy,pozostałe,52.227382999087,20.957657,4010,7.15-8.15,359,16.15-17.15,412
+33,Kasprzaka przy Bema,pomiar dwudniowy,pozostałe,52.228113999087,20.9591989999999,8467,7.30-8.30,875,16.00-17.00,813
+34_1,Marymoncka przy Podleśnej (zach.),pomiar jednodniowy,pozostałe,52.2796909990874,20.959355,386,7.30-8.30,35,16.15-17.15,43
+34_2,Marymoncka przy Podleśnej (wsch.),pomiar jednodniowy,pozostałe,52.2799199749041,20.9600291841792,1214,7.45-8.45,149,16.30-17.30,112
+35,al. Prymasa Tysiąclecia przy Obozowej,pomiar jednodniowy,pozostałe,52.2476609990872,20.956838,1317,7.15-8.15,104,17.00-18.00,149
+36,Modlińska przy Klasyków,pomiar jednodniowy,pozostałe,52.3312539990879,20.965826,976,7.15-8.15,113,16.45-17.45,94
+37_1,Al. Jerozolimskie przy Łopuszańskiej (wsch.),pomiar jednodniowy,pozostałe,52.1962519990868,20.9282830000001,1688,7.30-8.30,158,16.30-17.30,175
+37_2,Al. Jerozolimskie przy Łopuszańskiej (zach.),pomiar jednodniowy,pozostałe,52.1967239990868,20.930078,738,7.00-8.00,55,16.00-17.00,82
+38,Prosta przy Towarowej,pomiar jednodniowy,Kordon Śródmieścia,52.229633999087,20.982063,6412,7.45-8.45,614,17.00-18.00,603
+39_1,Puławska przy al. Wyścigowej,pomiar jednodniowy,pozostałe,52.1643669990865,21.0170080000001,1760,7.15-8.15,174,16.00-17.00,166
+39_2,Puławska przy Zawadowskiego,pomiar jednodniowy,pozostałe,52.1632099990865,21.017947,2421,7.15-8.15,209,16.45-17.45,233
+4,al. Solidarności przy PKP Targówek,pomiar jednodniowy,Kordon Śródmieścia,52.2635899990873,21.0551160000001,2060,7.30-8.30,179,16.00-17.00,210
+40,Połczyńska przy Dźwigowej,pomiar dwudniowy,pozostałe,52.2209019990869,20.9196459999999,4497,7.15-8.15,366,16.15-17.15,461
+41,Wał Miedzeszyński przy Kadetów,pomiar weekendowy,pozostałe,52.2124109990868,21.1043309999999,1626,7.30-8.30,148,17.00-18.00,168
+42,Grójecka przy Opaczewskiej,pomiar jednodniowy,pozostałe,52.2106089990869,20.976101,2929,7.45-8.45,225,17.00-18.00,334
+43,Przyczółkowa przy Branickiego,pomiar dwudniowy/pomiar weekendowy,pozostałe,52.1598749990864,21.086793,3789,7.30-8.30,223,18.00-19.00,461
+44,Powstańców Śląskich przy Górczewskiej,pomiar dwudniowy/pomiar weekendowy,pozostałe,52.2407909990871,20.912807,3793,7.15-8.15,297,16.00-17.00,387
+45,Wydawnicza przy VIII Poprzecznej,pomiar jednodniowy,pozostałe,52.2135059990869,21.160176,669,7.45-8.45,62,17.00-18.00,67
+46,Marsa przy Płatnerskiej,pomiar jednodniowy,pozostałe,52.2549329990872,21.1550950000001,617,7.00-8.00,56,16.00-17.00,69
+47,Jana Pawła II przy Cieplarnianej (Wesoła),pomiar jednodniowy,pozostałe,52.2163709990869,21.2341710000001,836,7.30-8.30,66,16.00-17.00,107
+48_1,Kondratowicza przy Chodeckiej,pomiar jednodniowy,pozostałe,52.2928999990875,21.035692,576,8.00-9.00,48,16.00-17.00,71
+48_2,Kondratowicza przy Łabiszyńskiej,pomiar jednodniowy,pozostałe,52.2928119990875,21.038686,902,7.30-8.30,66,17.00-18.00,109
+49,Światowida przy Myśliborskiej,pomiar jednodniowy,pozostałe,52.3164519990878,20.9602199999999,881,7.45-8.45,61,18.00-19.00,97
+5,Radzymińska przy Otwockiej,pomiar jednodniowy,Kordon Śródmieścia,52.2620989990873,21.0548239999999,479,7.30-8.30,55,16.00-17.00,51
+50,Głębocka przy Magicznej,pomiar jednodniowy,pozostałe,52.3132679990877,21.06643,1705,7.15-8.15,198,16.30-17.30,170
+51_1,Kasprowicza przy Agorze,pomiar jednodniowy,pozostałe,52.2895769990875,20.933086,1281,7.15-8.15,107,16.45-17.45,149
+51_2,Kasprowicza przy Sokratesa,pomiar jednodniowy,pozostałe,52.2891519990875,20.932687,445,7.30-8.30,27,16.45-17.45,56
+52_1,Górczewska przy Deotymy,pomiar jednodniowy,pozostałe,52.2388259990871,20.949074,2533,7.30-8.30,169,18.00-19.00,275
+52_2,Górczewska przy Elekcyjnej,pomiar jednodniowy,pozostałe,52.2384549990871,20.948943,2114,7.15-8.15,141,16.45-17.45,222
+53_1,Żwirki i Wigury przy Racławickiej (zach.),pomiar jednodniowy,pozostałe,52.1993099990868,20.9838619999999,1483,7.30-8.30,137,16.00-17.00,152
+53_2,Żwirki i Wigury przy Racławickiej (wsch.),pomiar jednodniowy,pozostałe,52.1992251556433,20.9845643822302,3771,7.45-8.45,370,16.15-17.15,385
+54,Al. gen. Sikorskiego przy Torze Stegny,pomiar jednodniowy,pozostałe,52.1870409990867,21.0460280000001,3398,7.45-8.45,302,17.15-18.15,351
+55,Droga rowerowa przy Kanale Żerańskim,pomiar jednodniowy,pozostałe,52.3600839990882,21.032955,698,8.00-9.00,38,18.00-19.00,94
+56,Bulwar gen. Pattona przy moście Świętokrzyskim,pomiar jednodniowy,pozostałe,52.2410849990871,21.0310889999999,8579,7.45-8.45,521,17.45-18.45,1016
+57,Bulwar gen. Pattona przy moście pieszo-rowerowym,pomiar jednodniowy,pozostałe,52.2449869990872,21.0243339999999,8310,7.45-8.45,492,18.00-19.00,1017
+58,Starzyńskiego przy Namysłowskiej,pomiar jednodniowy,pozostałe,52.2670029990873,21.031998,2305,7.00-8.00,201,16.00-17.00,222
+59_1,Most Anny Jagiellonki (płd.),pomiar jednodniowy,Ekran Wisły,52.1602699990865,21.136681,371,8.00-9.00,22,17.30-18.30,50
+59_2,Most Anny Jagiellonki (płn.),pomiar jednodniowy,Ekran Wisły,52.1599479990865,21.1369860000001,824,7.15-8.15,41,16.30-17.30,102
+6_1,Kijowska przy Dworcu Warszawa Wschodnia (płn.),pomiar jednodniowy,Kordon Śródmieścia,52.2543874452625,21.0547099699527,324,7.30-8.30,34,16.15-17.15,36
+6_2,Kijowska przy Dworcu Warszawa Wschodnia (płd.),pomiar jednodniowy,Kordon Śródmieścia,52.2540359371829,21.0550380903271,560,7.15-8.15,54,16.15-17.15,64
+60_1,Most Siekierkowski (płd.),pomiar jednodniowy,Ekran Wisły,52.2118529990869,21.0882419999999,1669,7.30-8.30,97,18.00-19.00,202
+60_2,Most Siekierkowski (płn.),pomiar jednodniowy,Ekran Wisły,52.2115949990869,21.0884249999999,1410,7.15-8.15,125,16.15-17.15,160
+61_1,Most Łazienkowski (kładka płn.),pomiar dwudniowy,Ekran Wisły,52.225159999087,21.047507,4867,7.45-8.45,420,17.15-18.15,461
+61_2,Most Łazienkowski (kładka płd.),pomiar dwudniowy,Ekran Wisły,52.224965999087,21.047641,1517,7.45-8.45,98,16.45-17.45,191
+62,Most Poniatowskiego,pomiar jednodniowy,Ekran Wisły,52.2354039990871,21.0383800000001,1352,8.00-9.00,138,17.15-18.15,128
+63_1,Most Świętokrzyski (płd.),pomiar dwudniowy,Ekran Wisły,52.2407339990871,21.03133,1928,7.45-8.45,200,17.15-18.15,169
+63_2,Most Świętokrzyski (płn.),pomiar dwudniowy,Ekran Wisły,52.2405709990871,21.0315480000001,3333,7.45-8.45,165,17.00-18.00,440
+64,Most Śląsko-Dąbrowski,pomiar jednodniowy,Ekran Wisły,52.2482399990872,21.019537,1290,7.45-8.45,145,17.00-18.00,114
+65,Most Gdański,pomiar dwudniowy,Ekran Wisły,52.2618129990873,21.0132540000001,3861,7.15-8.15,307,17.00-18.00,407
+66,Most Grota-Roweckiego,pomiar jednodniowy,Ekran Wisły,52.2881399990875,20.9965480000001,2081,7.00-8.00,161,18.00-19.00,221
+67,Most Skłodowskiej-Curie,pomiar jednodniowy,Ekran Wisły,52.3081319990877,20.9537600000001,2738,7.00-8.00,201,18.00-19.00,318
+7_1,Szaserów przy Wiatracznej (płn.),pomiar jednodniowy,Kordon Śródmieścia,52.2504483864416,21.0850182386881,1081,7.30-8.30,138,16.00-17.00,94
+7_2,Szaserów przy Wiatracznej (płd.),pomiar jednodniowy,Kordon Śródmieścia,52.2501847322633,21.0850284924419,812,7.30-8.30,83,16.00-17.00,88
+8,Grochowska przy Czapelskiej,pomiar jednodniowy,Kordon Śródmieścia,52.2450229990872,21.0891149999999,733,7.30-8.30,33,17.15-18.15,106
+9_1,Ostrobramska przy Grenadierów (płn.),pomiar jednodniowy,Kordon Śródmieścia,52.2360049990871,21.089539,1776,7.45-8.45,157,16.15-17.15,179
+9_2,Ostrobramska przy Grenadierów (płd.),pomiar jednodniowy,Kordon Śródmieścia,52.2356910227075,21.0894262087089,1212,7.45-8.45,91,16.45-17.45,127

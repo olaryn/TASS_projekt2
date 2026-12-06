@@ -1,0 +1,727 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/7362922676",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9154991,
+          52.2392071
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7362922676,
+        "name": "Bemowo",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10058224345",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0289387,
+          52.293585
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 10058224345,
+        "name": "Bródno",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390365405",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.010186,
+          52.2310069
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390365405,
+        "name": "Centrum",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390230685",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0317878,
+          52.2399148
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390230685,
+        "name": "Centrum Nauki Kopernik",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3416840991",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9941857,
+          52.2580586
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3416840991,
+        "name": "Dworzec Gdański",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390187815",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0357972,
+          52.2537771
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390187815,
+        "name": "Dworzec Wileński",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390290598",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0461062,
+          52.1493
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390290598,
+        "name": "Imielin",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390283399",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0650711,
+          52.1320765
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390283399,
+        "name": "Kabaty",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10058224348",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0486889,
+          52.2920848
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 10058224348,
+        "name": "Kondratowicza",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5907821373",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9443771,
+          52.2391822
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 5907821373,
+        "name": "Księcia Janusza",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/291414851",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9719399,
+          52.2715768
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 291414851,
+        "name": "Marymont",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/307389116",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9298678,
+          52.2907703
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 307389116,
+        "name": "Młociny",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5907821374",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9601048,
+          52.2376624
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 5907821374,
+        "name": "Młynów",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390290324",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0564351,
+          52.1411007
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390290324,
+        "name": "Natolin",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390237898",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0168168,
+          52.2368196
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390237898,
+        "name": "Nowy Świat-Uniwersytet",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3615569910",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9844973,
+          52.2692619
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3615569910,
+        "name": "Plac Wilsona",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390342469",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0079298,
+          52.2087775
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390342469,
+        "name": "Pole Mokotowskie",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390361095",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0153031,
+          52.2186581
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390361095,
+        "name": "Politechnika",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4930657482",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9663847,
+          52.2324542
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 4930657482,
+        "name": "Płocka",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390327068",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0122349,
+          52.1988637
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390327068,
+        "name": "Racławicka",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/35121250",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0008823,
+          52.2452163
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 35121250,
+        "name": "Ratusz-Arsenał",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390267294",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9828946,
+          52.2300827
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390267294,
+        "name": "Rondo Daszyńskiego",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390266492",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9981024,
+          52.2330735
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390266492,
+        "name": "Rondo ONZ",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390197100",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.042847,
+          52.2468346
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390197100,
+        "name": "Stadion Narodowy",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/307389114",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9493511,
+          52.2818277
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 307389114,
+        "name": "Stare Bielany",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390289961",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0347233,
+          52.1560759
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390289961,
+        "name": "Stokłosy",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6053348692",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0455232,
+          52.2634709
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 6053348692,
+        "name": "Szwedzka",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1958108834",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9601259,
+          52.2768261
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 1958108834,
+        "name": "Słodowiec",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390306374",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0262866,
+          52.1727624
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390306374,
+        "name": "Służew",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6564265270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0513658,
+          52.2692518
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 6564265270,
+        "name": "Targówek Mieszkaniowy",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4930657487",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0550586,
+          52.2751021
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 4930657487,
+        "name": "Trocka",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7362922677",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9298652,
+          52.2403314
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7362922677,
+        "name": "Ulrychów",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390304927",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0276283,
+          52.1620456
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390304927,
+        "name": "Ursynów",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/307389115",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.939515,
+          52.2863474
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 307389115,
+        "name": "Wawrzyszew",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390333313",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0167966,
+          52.1898719
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390333313,
+        "name": "Wierzbno",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3390336021",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0231452,
+          52.1818168
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3390336021,
+        "name": "Wilanowska",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10058224349",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.062148,
+          52.2837496
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 10058224349,
+        "name": "Zacisze",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5117464830",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0078988,
+          52.2350954
+        ]
+      },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 5117464830,
+        "name": "Świętokrzyska",
+        "station": "subway",
+        "railway": "station",
+        "public_transport": "station"
+      }
+    }
+  ]
+}

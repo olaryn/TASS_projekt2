@@ -1,0 +1,7 @@
+source_category,category,feature_count,source_length_km,haversine_length_km,reference_end_2025_km,source_minus_reference_km,haversine_minus_reference_km
+cpr,Ciągi pieszo-rowerowe,397,82.452,82.302,81.3,1.152,1.002
+ddr,Drogi dla rowerów,2436,598.599,597.486,574.1,24.499,23.386
+inny,Inne,352,171.415,171.119,,,
+kontrapas,Kontrapasy,44,5.291,5.281,,,
+pas,Pasy rowerowe,180,54.391,54.287,52.7,1.691,1.587
+kontraruch,Ulice z kontraruchem,814,166.566,166.26,165.3,1.266,0.96

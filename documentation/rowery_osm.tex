@@ -1,0 +1,249 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[silent,polish]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{data/}{../data/}}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Domykanie ścieżek rowerowych w Warszawie}\\
+\large Koncepcja wykonania}
+\author{Aleksandra Rynkiewicz}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{Wstęp}
+
+Celem projektu jest wskazanie brakujących odcinków, których uzupełnienie
+poprawiłoby spójność warszawskiej sieci rowerowej i jakość połączeń
+pomiędzy wybranymi punktami. Zakres analizy ograniczamy do Warszawy w
+granicach administracyjnych. 
+
+\newpage
+\section{Dane źródłowe}
+\subsection{Technologie ich pobierania i przechowywania}
+
+W analizie rozróżnimy dwa główne źródła danych \begin{itemize}
+    \item infrastrukturę rowerową, która będzie obejmowała odcinki, na których istnieją: drogi dla rowerów, 
+ciągi pieszo-rowerowe, pasy rowerowe i ulice z kontraruchem rowerowym, zgodnie z ewidencją ZDM;
+    \item graf publicznej sieci drogowej \(G_{\mathrm{all}}\) będzie
+    obejmował publicznie dostępne drogi z OSM, niezależnie od tego,
+    czy według obecnych oznaczeń ruch rowerowy jest na nich dozwolony.
+    Nie każdy odcinek tego grafu ma infrastrukturę rowerową. Graf posłuży
+    jako podłoże do wyznaczania tras i kandydackich przebiegów nowych
+    połączeń; nie będziemy prowadzić ich przez budynki, ponieważ
+    kandydaci będą wybierani wzdłuż geometrii istniejących dróg.
+\end{itemize}
+Dodatkowo w celu oceny jakości sieci rowerowej wykorzystamy:
+\begin{itemize}
+    \item punkty stacji metra pobrane z OSM jako potencjalne
+cele podróży rowerowych;
+    \item punkty pomiarowe natężenia ruchu rowerowego z 2026 r. 
+jako dodatkową informację o znaczeniu lokalizacji.
+\end{itemize}
+
+W celu przeprowadzenia analizy pobrano i przygotowano następujące dane:
+\begin{enumerate}
+    \item \textbf{ewidencję infrastruktury rowerowej ZDM} pochodzącej z repozytorium
+    \url{https://github.com/openstreetmap-polska/Warszawskie_dane_rowerowe/tree/main/rowery_wawa}.
+    Początkowo planowano pozyskać przebieg infrastruktury z OpenStreetMap,
+    jednak porównanie z miejską mapą infrastruktury rowerowej (\url{https://mapa.um.warszawa.pl/mapa/eb6bd046-8ae5-4f8a-992a-0af91f0260a1})
+    pokazało rozbieżności w przebiegu tras.
+    
+    Zbiór ZDM z formatu shapefile został przetworzony do formatu GeoJSON, przy czym 
+    geometria została przeliczona do układu współrzędnych EPSG:4326 z układu 
+    źródłowego EPSG:2178, a atrybuty zostały zachowane. Układ EPSG:4326 jest 
+    wymagany do dalszej analizy, ponieważ OSMnx i NetworkX działają w tym układzie.
+    Początkowy układ współrzędnych: EPSG:2178 jest układem metrycznym, 
+    który jest używany w Polsce do mapowania i geodezji.
+
+    W celu weryfikacji poprawności danych dla każdej kategorii 
+    ścieżek obliczono osobno sumę długości jej odcinków. Zestawiono
+    zarówno sumę długości zapisaną w atrybucie \texttt{DLUGOSC} pliku
+    Shapefile, jak i długość wyliczoną z wczytanej już geometrii metodą
+    haversine (metoda uwględniająca krzywiznę Ziemi). 
+    Wyniki porównano z wartościami referencyjnymi miasta. 
+    Warto zwrócić uwagę, że ewentualne różnice mogą wynikać 
+    z daty aktualizacji danych, ponieważ dane
+    z repozytorium ZDM były ostatnio aktualizowane w 2026r, a wartości 
+    referencyjne miasta pochodzą z końca 2025 r.
+
+    \begin{center}
+    \small
+    \textbf{Porównanie długości infrastruktury rowerowej [km]}
+
+    \vspace{0.3em}
+    \begin{tabular}{lrrr}
+        \toprule
+        Kategoria &
+        \texttt{DLUGOSC} (SHP) &
+        Haversine &
+        Wartość referencyjna \\
+        \midrule
+        Drogi dla rowerów & 598,599 & 597,486 & 574,1 \\
+        Ciągi pieszo-rowerowe & 82,452 & 82,302 & 81,3 \\
+        Pasy rowerowe & 54,391 & 54,287 & 52,7 \\
+        Ulice z kontraruchem & 166,566 & 166,260 & 165,3 \\
+        \midrule
+        Razem porównywalne kategorie & 902,008 & 900,335 & 873,4 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    Ogólny poziom wyników
+    jest zbliżony do wartości referencyjnych, ale nie identyczny.
+    Różnice mogą wynikać z dobudowania ścieżek rowerowych w 2026 r. 
+
+    Porównywana suma nie obejmuje kategorii \texttt{inny} ani
+    \texttt{kontrapas}. Po ich doliczeniu długość wszystkich
+    obiektów wynosi 1078,713 km według \texttt{DLUGOSC} i 1076,735 km
+    według haversine. W proejkcie za infrasturkturę rowerową uznajemy
+    wszystkie ścieżki uwzględnione w ewidencji ZDM, nie rozróżniamy 
+    ich kategorii.
+
+    \item \textbf{graf publicznej sieci drogowej Warszawy} pobrany z
+    OpenStreetMap (OSM) za pomocą biblioteki OSMnx z ustawieniem
+    \texttt{network\_type=all\_public}. OSM to otwarta, współtworzona
+    baza danych geograficznych, w której drogi są opisywane m.in.
+    przebiegiem i tagami określającymi ich typ oraz dostępność.
+    OSMnx jest biblioteką języka Python, która pobiera dane OSM dla
+    wskazanego obszaru i przekształca drogi w graf sieciowy:
+    skrzyżowania i końce dróg są węzłami, a odcinki między nimi -
+    krawędziami. 
+    
+    Preset \texttt{all\_public} pobiera publicznie
+    dostępne obiekty drogowe OSM niezależnie od tego, czy rower może
+    obecnie poruszać się po nich zgodnie z tagami. Nie jest to więc
+    graf wyłącznie dróg rowerowych; służy jako podłoże do wyznaczania
+    możliwych korytarzy nowych połączeń i tras odniesienia.
+    
+    Graf zapisano w pliku
+    \texttt{.graphml}. GraphML zachowuje
+    strukturę grafu, identyfikatory węzłów i krawędzi oraz ich atrybuty,
+    dzięki czemu plik można ponownie wczytać do OSMnx/NetworkX i
+    wykorzystać do analiz sieciowych. GeoJSON jest używany dla
+    warstw punktowych i liniowych, które nie wymagają zapisania
+    relacji grafowych.
+    \item \textbf{punkty stacji metra} pobrane z OpenStreetMap za pomocą
+    funkcji \texttt{features\_from\_place} z biblioteki OSMnx. Zapytanie
+    obejmuje obszar Warszawy i obiekty oznaczone tagiem
+    \texttt{station=subway}. Zachowywana jest nazwa
+    stacji oraz jej identyfikator OSM. Jeżeli stacja w OSM jest
+    powierzchnią, a nie pojedynczym punktem, skrypt wyznacza punkt
+    reprezentatywny wewnątrz tej geometrii. 
+    
+    Punkty zapisuje jako
+    kolekcję obiektów GeoJSON w układzie EPSG:4326. Stacje są punktami
+    odniesienia do oceny jakości sieci: będą tworzyć pary
+    źródło-cel, dla których porównamy dostępność i długości tras w
+    grafie infrastruktury rowerowej oraz grafie sieci drogowej.
+    W analizie punkty stacji zostaną przypisane do najbliższego węzła
+    grafu w przyjętej tolerancji. GeoJSON jest odpowiedni dla tej
+    warstwy, ponieważ przechowuje geometrię punktów wraz z ich
+    atrybutami i może być bezpośrednio odczytany przez narzędzia
+    GIS lub narysowany na mapie.
+    \item \textbf{dane o natężeniu ruchu rowerowego} z Warszawskiego
+    Pomiaru Ruchu Rowerowego ZDM 2026. ZDM udostępnia je w publicznej
+    warstwie ArcGIS wykorzystywanej przez panel
+    \url{https://zdm-warszawa.maps.arcgis.com/apps/dashboards/06a20e0cc21e4224ad4d1df72b33629b}.
+    Warstwa zawiera 91 przekrojów pomiarowych w 67 lokalizacjach.
+    Dane pobiera skrypt, który
+    wysyła zapytanie do usługi ArcGIS o wybrane atrybuty i geometrię
+    punktów w formacie GeoJSON. Skrypt wybiera numer i nazwę
+    przekroju, rodzaj pomiaru, współrzędne, szacowane dobowe natężenie
+    oraz godziny i wartości natężenia w szczycie porannym
+    i popołudniowym.
+
+    Potrzebne pola z odpowiedzi GeoJSON zapisujemy jako tabelę CSV. CSV jest
+    wygodny do analizy tabelarycznej i łączenia z innymi danymi;
+    zachowane kolumny szerokości i długości geograficznej pozwalają
+    jednocześnie umieścić przekroje na mapie i później dopasować je
+    przestrzennie do sieci. Wartość dobowa jest szacunkiem ZDM,
+    a nie ciągłym pomiarem z pełnych 24 godzin. W projekcie natężenie
+    posłuży jako dodatkowa waga znaczenia lokalizacji przy ocenie
+    kandydackich ścieżek.
+\end{enumerate}
+
+
+Powstałe pliki są przechowywane lokalnie. Po pobraniu danych OSM i ZDM
+przygotowano mapę przedstawiającą istniejącą infrastrukturę rowerową,
+publiczną sieć drogową, stacje metra oraz lokalizacje pomiarów ruchu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.9\textwidth,
+        height=0.58\textheight,
+        keepaspectratio
+    ]{warszawa_siec_i_infrastruktura.png}
+    \caption{Infrastruktura rowerowa ZDM, publiczna sieć drogowa OSM,
+    stacje metra i przekroje pomiarowe ruchu rowerowego ZDM 2026.
+    Kolor punktu pomiarowego odpowiada szacowanemu dobowemu natężeniu.}
+    \label{fig:mapa-warstw}
+\end{figure}
+
+Obecnie przygotowana mapa nakłada na siebie pobrane warstwy, ale nie
+wyznacza jeszcze brakujących odcinków.
+
+\subsection{Klucz łączący dane}
+
+\newpage
+\section{Zdefiniowanie scenariusza użycia aplikacji}
+
+\newpage
+\section{Wykorzystane technologie i narzędzia}
+
+\subsection{Pobieranie i przygotowanie danych}
+
+Dane zostały pobrane i przygotowane skryptami w Pythonie. Do pobrania sieci drogowej i punktów
+stacji metra z OpenStreetMap wykorzystano bibliotekę OSMnx. Sieć
+publicznych dróg pobierana jest przez usługę Overpass, a stacje
+wyszukiwane są dla obszaru Warszawy na podstawie tagów OSM. OSMnx
+zapisuje graf ulic w formacie GraphML, a punkty stacji w GeoJSON.
+
+Ewidencję ZDM pobrano z repozytorium jako pliki Shapefile. Do ich
+odczytu wykorzystano bibliotekę pyshp, a do transformacji współrzędnych
+z układu źródłowego EPSG:2178 do EPSG:4326 bibliotekę pyproj. Geometrie
+i zachowane atrybuty zapisano następnie w GeoJSON.
+
+Pomiary ruchu pobrano ze udostępnionej przez panel ZDM usługi ArcGIS
+REST. Zapytanie do usługi wykonuje skrypt w Pythonie z użyciem
+standardowych modułów \texttt{urllib} i \texttt{json}; odpowiedź zawiera
+punkty i ich atrybuty w GeoJSON. Potrzebne pola oraz współrzędne są
+wybierane i zapisywane do CSV przy użyciu modułu \texttt{csv}.
+
+CSV wykorzystujemy dla tabelarycznych wyników pomiaru, GeoJSON dla
+warstw obiektów przestrzennych, a GraphML dla grafu, którego strukturę
+i atrybuty można ponownie wczytać do OSMnx.
+
+Do wizualizacji przygotowanych warstw i wykresów wykorzystano
+Matplotlib. Zestawienie długości infrastruktury jest generowane do CSV.
+
+\subsection{Technologie dalszej analizy i aplikacji}
+
+W kolejnym etapie dane zostaną przekształcone w graf infrastruktury
+rowerowej i graf sieci drogowej. Do obliczeń tras, składowych spójności
+i porównywania wariantów planujemy wykorzystać OSMnx oraz bibliotekę
+NetworkX. Złączenia przestrzenne i odległości będą liczone po
+przekształceniu geometrii do wspólnego układu metrycznego.
+
+Interfejs do przeglądania proponowanych luk może
+zostać przygotowany jako aplikacja webowa w Streamlit, z mapą,
+filtrami i tabelą wyników. NetworkX w analizie oraz Streamlit w
+interfejsie są planowane - nie są jeszcze częścią obecnie działającego
+pipeline'u.
+
+\end{document}
