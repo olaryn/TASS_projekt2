@@ -202,6 +202,53 @@ wyznacza jeszcze brakujących odcinków.
 
 \subsection{Klucz łączący dane}
 
+Zbiory nie mają wspólnego identyfikatora: odcinek ewidencji ZDM nie
+wskazuje krawędzi OSM, a stacja metra i przekrój pomiarowy nie wskazują
+węzła ani ulicy. Jedyną wspólną cechą jest położenie, dlatego dane
+łączymy przestrzennie, w układzie metrycznym EPSG:2180. Każde złączenie
+ma próg odległości, bo geometrie z różnych źródeł nie pokrywają się
+dokładnie: ZDM opisuje oś ścieżki, OSM oś drogi, a oba zbiory mają
+błędy rysunku rzędu kilku metrów.
+
+\begin{center}
+\small
+\begin{tabular}{p{3.2cm}p{6.8cm}p{4.4cm}}
+    \toprule
+    Złączenie & Reguła & Wynik \tabularnewline
+    \midrule
+    \raggedright ZDM \(\leftrightarrow\) krawędzie OSM &
+    \raggedright odcinki ZDM próbkujemy co 5 m; każdy punkt przypisujemy do
+    najbliższej krawędzi OSM w promieniu 15 m; krawędź uznajemy za
+    infrastrukturę, gdy przypisane punkty pokrywają co najmniej 50\% jej
+    długości &
+    \raggedright przypisano 99,75\% długości ZDM; do \(G_{\mathrm{b}}\) trafia 1021 km \tabularnewline
+    \addlinespace
+    \raggedright stacje metra \(\leftrightarrow\) węzły grafu &
+    % DO POTWIERDZENIA Z ZESPOŁEM: wspólny węzeł dla d_b i d_all
+    \raggedright najbliższy węzeł \(G_{\mathrm{b}}\) w promieniu 300 m; ten sam węzeł
+    jest początkiem tras w \(G_{\mathrm{b}}\) i \(G_{\mathrm{all}}\) &
+    \raggedright 38 z 38 stacji; mediana 23 m, maks. 180 m \tabularnewline
+    \addlinespace
+    \raggedright przekroje pomiarowe ruchu \(\leftrightarrow\) krawędzie grafu &
+    \raggedright najbliższa krawędź w promieniu 50 m &
+    \raggedright 90 z 91 przekrojów dla \(G_{\mathrm{all}}\), 85 z 91 dla
+    \(G_{\mathrm{b}}\) \tabularnewline
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Próbkowanie punktami zamiast porównywania całych odcinków uniezależnia
+złączenie od tego, że ZDM i OSM dzielą tę samą ścieżkę na odcinki
+w innych miejscach. Próg pokrycia 50\% chroni przed oznaczeniem jako
+infrastruktury ulic, które ścieżka jedynie przecina, bo trafia na nie
+tylko kilka punktów. Wrażliwość na promień jest niewielka: przy 10, 15,
+20 i 30 m przypisano odpowiednio 99,66, 99,75, 99,81 i 99,91\%
+długości ZDM. Wysoki odsetek nie dowodzi jednak poprawności, bo punkt
+może trafić do równoległej jezdni zamiast do drogi rowerowej obok. Na
+etapie realizacji sprawdzimy ręcznie losową próbę odcinków i wyjaśnimy
+różnicę między długością przypisaną (ok. 1076 km) a długością
+infrastruktury w grafie (1021 km).
+
 \newpage
 \section{Metodyka analizy danych}
 
