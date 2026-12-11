@@ -201,7 +201,88 @@ wyznacza jeszcze brakujących odcinków.
 \subsection{Klucz łączący dane}
 
 \newpage
-\section{Zdefiniowanie scenariusza użycia aplikacji}
+\section{Metodyka analizy danych}
+
+\subsection{Reprezentacja sieci}
+
+Podstawą analizy jest nieskierowany graf ulic \(G_{\mathrm{all}}\)
+z OpenStreetMap. Obejmuje ulice od lokalnych wzwyż, drogi rowerowe,
+deptaki i strefy zamieszkania, a chodniki i ścieżki tylko tam, gdzie
+pokrywają się z ewidencją ZDM. Pomijamy drogi serwisowe, schody i drogi
+szybkiego ruchu. Wagą krawędzi jest jej długość w metrach w układzie
+EPSG:2180. Graf liczy ok. 97 tys. węzłów i 4469 km. Podgraf
+infrastruktury rowerowej \(G_{\mathrm{b}} \subset G_{\mathrm{all}}\)
+tworzą krawędzie dopasowane do danych ZDM (1021 km) oraz łączniki
+krótsze niż 30 m (łącznie 8,6 km), które domykają przejazdy przez
+jezdnie i drobne błędy geometrii.
+
+\subsection{Etap I: uzyskanie spójności sieci}
+
+Bez łączników graf \(G_{\mathrm{b}}\) ma 1742 spójne składowe, a po
+ich dodaniu 627. Największa obejmuje 674 km, czyli 65,5\% sieci.
+Kandydatem na lukę jest najkrótsza ścieżka w \(G_{\mathrm{all}}\)
+między dwiema składowymi \(G_{\mathrm{b}}\), złożona wyłącznie
+z krawędzi bez infrastruktury. Kandydatów wyznaczamy algorytmem Dijkstry
+uruchomionym jednocześnie ze wszystkich składowych,
+co dzieli graf na strefy najbliższej składowej. Każda para sąsiednich
+stref daje jedną lukę - takich par jest 1136. Luki wybieramy przez
+minimalne drzewo rozpinające na grafie składowych. Jest to
+aproksymacja drzewa Steinera, której
+koszt jest co najwyżej dwukrotnie większy od optimum. W efekcie
+otrzymujemy 626 luk o łącznej długości 130 km: 279 krótszych niż
+100 m, 235 o długości 100-300 m, 97 o długości od 300 m do 1 km
+i 15 dłuższych niż 1 km.
+
+\subsection{Wskaźnik jakości sieci}
+
+Jakość sieci ocenimy na parach źródło-cel (OD) wyznaczonych przez 38
+stacji metra (703 pary), przypisanych do najbliższych węzłów grafu. Dla
+każdej pary wyznaczymy długość najkrótszej trasy po infrastrukturze
+\(d_{\mathrm{b}}\) i w całym grafie ulic \(d_{\mathrm{all}}\) oraz
+wskaźnik objazdu \(D = d_{\mathrm{b}} / d_{\mathrm{all}} \ge 1\). Sieć
+przed rozbudową i po niej opiszemy trzema metrykami: odsetkiem par OD
+osiągalnych wyłącznie po \(G_{\mathrm{b}}\), średnią i medianą \(D\)
+dla par osiągalnych oraz udziałem kilometrów sieci w największej
+składowej. Dla par nieosiągalnych \(D\) nie jest określone, dlatego
+uwzględniamy je osobno, w metryce osiągalności.
+
+\subsection{Etap II: wybór zachłanny przy budżecie}
+
+W tym etapie zbiór kandydatów rozszerzamy o luki wewnątrz składowych,
+czyli najkrótsze ścieżki bez infrastruktury między dwoma węzłami tej
+samej składowej. Odrzucamy luki, dla których istniejąca trasa po \(G_{\mathrm{b}}\)
+ między ich końcami jest nie dłuższa niż 1,5 długości luki. Luki między różnymi
+składowymi przechodzą ten filtr zawsze, bo trasy po infrastrukturze
+między nimi nie ma. Zysk luki to suma poprawy po wszystkich parach OD:
+nowe pary osiągalne i spadek \(D\). W wariancie ważonym dojdzie do
+tego natężenie ruchu z liczników ZDM przypisanych do sieci w promieniu
+50 m. Luki wybieramy zachłannie według stosunku zysku do długości:
+w każdej iteracji dodajemy najlepszą lukę do \(G_{\mathrm{b}}\)
+i przeliczamy zyski, aż do wyczerpania budżetu 5, 10 lub 20 km. Wyniki
+przedstawimy jako zestawienie metryk przed i po, krzywą zysku względem
+dodanych kilometrów oraz porównanie z wariantem pełnej spójności
+z etapu I (130 km).
+
+\subsection{Analiza wrażliwości}
+
+Sprawdzimy wpływ trzech parametrów: progu objazdu w filtrze (1,3, 1,5
+i 2,0), maksymalnej długości łącznika (20, 30 i 50 m) oraz budżetu (5,
+10 i 20 km). Bufor dopasowania ZDM do OSM nie wymaga osobnej analizy:
+dla progów od 10 do 30 m przypisanie obejmuje od 99,7\% do 99,9\%
+długości sieci ZDM.
+
+\subsection{Ograniczenia}
+
+\begin{itemize}
+    \item Graf jest nieskierowany, więc pomijamy jednokierunkowość
+    ulic, wszystkie krawędzie traktujemy jak dwukierunkowe.
+    \item Luki prowadzimy wyłącznie wzdłuż istniejących dróg z OSM.
+    \item Kryterium wyboru opiera się na długości odcinków i nie
+    uwzględnia kosztu budowy ani przekroju ulicy.
+    \item Ok. 55 km ewidencji ZDM nie trafia do grafu: leży poza
+    główną spójną częścią sieci ulic albo dubluje inne krawędzie.
+    Wyjaśnimy to później na etapie realizacji.
+\end{itemize}
 
 \newpage
 \section{Wykorzystane technologie i narzędzia}
