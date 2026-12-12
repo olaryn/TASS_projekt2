@@ -27,14 +27,17 @@ Jakub Kowalczyk}
 \tableofcontents
 \newpage
 
-\section*{Wstęp}
+\section{Cel i zakres}
 
-Celem projektu jest wskazanie brakujących odcinków, których uzupełnienie
-poprawiłoby spójność warszawskiej sieci rowerowej i jakość połączeń
-pomiędzy wybranymi punktami. Zakres analizy ograniczamy do Warszawy w
-granicach administracyjnych. 
+Celem projektu jest zaproponowanie brakujących odcinków warszawskiej
+sieci rowerowej tak, aby uzyskać graf spójny oraz poprawić
+wskaźnik jakości sieci, czyli skrócić trasy rowerowe między wybranymi
+punktami względem tras po całej sieci ulic. Analizę ograniczamy do
+Warszawy w granicach administracyjnych. Punktami odniesienia są 38
+stacji metra, które tworzą 703 pary źródło-cel. Dane o natężeniu
+ruchu rowerowego wykorzystamy jako wagę w ocenie proponowanych
+odcinków. Projekt realizujemy w wariancie raportu z analizy danych.
 
-\newpage
 \section{Dane źródłowe}
 \subsection{Technologie ich pobierania i przechowywania}
 
@@ -224,7 +227,6 @@ błędy rysunku rzędu kilku metrów.
     \raggedright przypisano 99,75\% długości ZDM; do \(G_{\mathrm{b}}\) trafia 1021 km \tabularnewline
     \addlinespace
     \raggedright stacje metra \(\leftrightarrow\) węzły grafu &
-    % DO POTWIERDZENIA Z ZESPOŁEM: wspólny węzeł dla d_b i d_all
     \raggedright najbliższy węzeł \(G_{\mathrm{b}}\) w promieniu 300 m; ten sam węzeł
     jest początkiem tras w \(G_{\mathrm{b}}\) i \(G_{\mathrm{all}}\) &
     \raggedright 38 z 38 stacji; mediana 23 m, maks. 180 m \tabularnewline
@@ -282,18 +284,47 @@ otrzymujemy 626 luk o łącznej długości 130 km: 279 krótszych niż
 100 m, 235 o długości 100-300 m, 97 o długości od 300 m do 1 km
 i 15 dłuższych niż 1 km.
 
-\subsection{Wskaźnik jakości sieci}
+\subsection{Wskaźniki jakości sieci}
 
-Jakość sieci ocenimy na parach źródło-cel (OD) wyznaczonych przez 38
-stacji metra (703 pary), przypisanych do najbliższych węzłów grafu. Dla
-każdej pary wyznaczymy długość najkrótszej trasy po infrastrukturze
-\(d_{\mathrm{b}}\) i w całym grafie ulic \(d_{\mathrm{all}}\) oraz
-wskaźnik objazdu \(D = d_{\mathrm{b}} / d_{\mathrm{all}} \ge 1\). Sieć
-przed rozbudową i po niej opiszemy trzema metrykami: odsetkiem par OD
-osiągalnych wyłącznie po \(G_{\mathrm{b}}\), średnią i medianą \(D\)
-dla par osiągalnych oraz udziałem kilometrów sieci w największej
-składowej. Dla par nieosiągalnych \(D\) nie jest określone, dlatego
-uwzględniamy je osobno, w metryce osiągalności.
+Każdą stację metra przypisujemy do najbliższego węzła
+\(G_{\mathrm{b}}\) (do 300 m). Dla pary stacji \(p\) wyznaczamy
+długość najkrótszej trasy po infrastrukturze \(d_{\mathrm{b}}(p)\)
+i po całym grafie ulic \(d_{\mathrm{all}}(p)\), obie od tego samego
+węzła, co gwarantuje \(d_{\mathrm{b}} \ge d_{\mathrm{all}}\). Wskaźnikiem
+głównym, a zarazem kryterium wyboru luk w etapie II, jest efektywność
+sieci
+\[
+E = \frac{1}{|P|} \sum_{p \in P}
+\frac{d_{\mathrm{all}}(p)}{d_{\mathrm{b}}(p)} \in [0, 1],
+\]
+gdzie \(P\) to zbiór 703 par, a dla pary nieosiągalnej po
+\(G_{\mathrm{b}}\) składnik sumy wynosi 0. Wartość 1 oznacza, że każdą
+parę łączy trasa rowerowa bez objazdu. Wskaźnik łączy osiągalność
+i długość objazdu w jedną liczbę. Pomocniczo podajemy odsetek par
+osiągalnych, średnią i medianę wskaźnika objazdu
+\(D = d_{\mathrm{b}} / d_{\mathrm{all}}\) dla par osiągalnych oraz udział
+długości sieci w największej składowej. Samo średnie \(D\) nie nadaje
+się na kryterium: po dołączeniu nowych par z długim objazdem rośnie,
+choć sieć się poprawia.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+    \toprule
+    Wariant & \(E\) & Pary osiągalne & \(D\) (śr. / med.) &
+    Najw. składowa \\
+    \midrule
+    stan obecny & 0,413 & 61,9\% & 1,68 / 1,42 & 65,5\% \\
+    pełna spójność (130 km) & 0,624 & 100\% & 1,83 / 1,51 & 100\% \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Wartości bazowe pochodzą z prototypu. Ten sam wzrost \(E\) daje już
+13 luk o łącznej długości 1,7 km, które dołączają do największej
+składowej osiem odciętych stacji. Pozostałe luki z etapu I nie
+skracają żadnej trasy między stacjami, dlatego dalszą poprawę \(E\)
+mogą dać tylko luki wewnątrz składowych, rozpatrywane w etapie II.
 
 \subsection{Etap II: wybór zachłanny przy budżecie}
 
@@ -302,8 +333,8 @@ czyli najkrótsze ścieżki bez infrastruktury między dwoma węzłami tej
 samej składowej. Odrzucamy luki, dla których istniejąca trasa po \(G_{\mathrm{b}}\)
  między ich końcami jest nie dłuższa niż 1,5 długości luki. Luki między różnymi
 składowymi przechodzą ten filtr zawsze, bo trasy po infrastrukturze
-między nimi nie ma. Zysk luki to suma poprawy po wszystkich parach OD:
-nowe pary osiągalne i spadek \(D\). W wariancie ważonym dojdzie do
+między nimi nie ma. Zysk luki to przyrost efektywności \(E\) po jej
+dodaniu. W wariancie ważonym dojdzie do
 tego natężenie ruchu z liczników ZDM przypisanych do sieci w promieniu
 50 m. Luki wybieramy zachłannie według stosunku zysku do długości:
 w każdej iteracji dodajemy najlepszą lukę do \(G_{\mathrm{b}}\)
@@ -375,5 +406,60 @@ zostać przygotowany jako aplikacja webowa w Streamlit, z mapą,
 filtrami i tabelą wyników. NetworkX w analizie oraz Streamlit w
 interfejsie są planowane - nie są jeszcze częścią obecnie działającego
 pipeline'u.
+
+\section{Harmonogram, ryzyka i demonstracja}
+
+\subsection{Harmonogram}
+
+\begin{center}
+\small
+\begin{tabular}{lp{11.5cm}}
+    \toprule
+    Termin & Zadania \\
+    \midrule
+    14--20.12 & funkcje metryk przyjmujące graf, wartości bazowe,
+    przypisanie przekrojów pomiarowych do sieci, kontrola dopasowania
+    ZDM--OSM na losowej próbie \\
+    21.12--3.01 & luki wewnątrz składowych, wybór zachłanny przy budżecie
+    5, 10 i 20 km (cel obowiązkowy na 3.01) \\
+    4--10.01 & analiza wrażliwości, mapy przed i po, krzywa zysku
+    względem długości, szkice sekcji raportu \\
+    11.01 & zamrożenie kodu \\
+    11--15.01 & raport, instrukcja uruchomienia, próba demonstracji \\
+    16.01 & wysyłka raportu i kodu \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Ryzyka}
+
+\begin{itemize}
+    \item \textbf{Błędne dopasowanie ZDM do OSM}, np. do jezdni równoległej
+    do drogi rowerowej. Sprawdzimy ręcznie losową próbę odcinków
+    i porównamy wyniki dla buforów 10--30 m.
+    \item \textbf{Około 55 km ewidencji ZDM poza grafem}. Ustalimy, czy
+    to dublujące się krawędzie, czy rzeczywiste braki, i w razie potrzeby
+    rozszerzymy zbiór typów dróg.
+    \item \textbf{Czas obliczeń w etapie II}: każda iteracja wymaga
+    przeliczenia tras dla 703 par. Ograniczymy kandydatów do luk
+    krótszych niż kilkaset metrów i przeliczymy tylko pary, których
+    trasy mogą się skrócić.
+    \item \textbf{Mała i nierównomierna próba punktów OD}: stacje leżą
+    wzdłuż dwóch linii metra, więc część miasta nie wpływa na wynik.
+    Jako drugi zestaw OD wykorzystamy lokalizacje przekrojów
+    pomiarowych z wagą natężenia ruchu.
+\end{itemize}
+
+\subsection{Scenariusz demonstracji}
+
+Demonstrację prowadzi cały zespół, każda osoba przez około 5 minut.
+Osoba odpowiedzialna za dane pokazuje źródła i złączenie ZDM z OSM wraz
+ze statystyką dopasowania. Osoba odpowiedzialna za algorytm omawia
+składowe sieci, wyznaczanie luk i wybór zachłanny. Osoba odpowiedzialna
+za ewaluację uruchamia skrypt demonstracyjny, który na zapisanych
+wynikach wyświetla mapy sieci przed i po rozbudowie dla budżetów 5, 10
+i 20 km, tabelę wskaźników oraz krzywą wzrostu efektywności względem
+długości dodanych odcinków. Na koniec pokazujemy kilka konkretnych
+proponowanych odcinków na mapie i odpowiadamy na pytania.
 
 \end{document}
