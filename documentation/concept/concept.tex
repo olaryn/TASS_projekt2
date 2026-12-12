@@ -1,14 +1,16 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[silent,polish]{babel}
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\setlength{\parskip}{0.3em}
+\setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
 
 \title{\textbf{Domykanie ścieżek rowerowych w Warszawie}\\
@@ -35,40 +37,23 @@ posłużą jako waga w ocenie odcinków.
 
 \section{Źródła danych i technologie}
 
-\begin{center}
-\small
-\begin{tabular}{p{2.9cm}p{5.0cm}p{1.8cm}p{5.5cm}}
-    \toprule
-    Źródło & Pobranie & Format & Zawartość i rola \tabularnewline
-    \midrule
-     \raggedright ewidencja infrastruktury rowerowej ZDM &
-     \raggedright repozytorium openstreetmap-polska/ Warszawskie\_dane\_rowerowe,
-    SHP (EPSG:2178) przeliczony do EPSG:4326 (pyshp, pyproj) &
-     \raggedright GeoJSON &
-     \raggedright 4223 odcinki, 1077 km; definiuje infrastrukturę \tabularnewline
-     \raggedright sieć ulic OSM &
-     \raggedright OSMnx, \texttt{network\_type=all\_public} &
-     \raggedright GraphML (Git LFS) &
-     \raggedright 329 tys. węzłów; podłoże tras i luk \tabularnewline
-     \raggedright stacje metra OSM &
-     \raggedright OSMnx, tag \texttt{station=subway} &
-     \raggedright GeoJSON &
-     \raggedright 38 punktów OD \tabularnewline
-     \raggedright Warszawski Pomiar Ruchu Rowerowego 2026 &
-     \raggedright usługa ArcGIS REST panelu ZDM (\texttt{urllib}, \texttt{json}) &
-     \raggedright CSV &
-     \raggedright 91 przekrojów w 67 lokalizacjach, szacowane natężenie dobowe \tabularnewline
-    \bottomrule
-\end{tabular}
-\end{center}
+W projekcie wykorzystano cztery źródła danych dotyczące infrastruktury i ruchu rowerowego 
+w Warszawie. Ewidencję infrastruktury rowerowej ZDM pobrano z repozytorium 
+\href{https://github.com/openstreetmap-polska/Warszawskie_dane_rowerowe/tree/main/rowery_wawa}{Warszawskie dane rowerowe}
+w formacie Shapefile, a następnie przetworzono do GeoJSON. Do odczytu danych 
+wykorzystano bibliotekę pyshp, a do transformacji współrzędnych z EPSG:2178 do EPSG:4326 
+pyproj. Publiczną sieć drogową oraz lokalizacje stacji metra pobrano z OpenStreetMap za 
+pomocą biblioteki OSMnx, korzystającej z usługi Overpass. Graf sieci zapisano w formacie 
+GraphML, a stacje metra w GeoJSON. Dane o natężeniu ruchu rowerowego ZDM 2026 pozyskano z 
+usługi \href{https://zdm-warszawa.maps.arcgis.com/apps/dashboards/06a20e0cc21e4224ad4d1df72b33629b}{ArcGIS REST API},
+wykorzystując moduły Pythona urllib i json, a wybrane atrybuty i 
+współrzędne zapisano do pliku CSV.
 
-Za infrastrukturę uznajemy całą ewidencję ZDM. Jej długość
-w kategoriach porównywalnych z danymi miasta wynosi 902 km wobec
-873,4 km na koniec 2025 r.; różnicę tłumaczą odcinki oddane w 2026 r.
-Przetwarzanie wykonujemy w Pythonie (GeoPandas, Shapely, NetworkX)
-w układzie metrycznym EPSG:2180. Połączoną sieć zapisujemy w GeoPackage,
-tabele wyników w CSV, a mapy i wykresy tworzymy w Matplotlib.
-Opcjonalnie wyniki będzie można przeglądać w interfejsie Streamlit.
+Do wizualizacji danych i wyników wykorzystano bibliotekę Matplotlib. W dalszej analizie 
+planowane jest zastosowanie NetworkX do operacji na grafach, badania spójności sieci i 
+wyznaczania tras, natomiast do prezentacji wyników na interaktywnej mapie, wraz z filtrami 
+i tabelami, planowane jest wykorzystanie Streamlit. Dane i wyniki pośrednie przechowywane 
+są lokalnie w formatach GeoJSON, GraphML i CSV.
 
 \section{Klucz łączący dane}
 
@@ -183,15 +168,15 @@ część: dane i złączenie, algorytm, ewaluację. Skrypt demonstracyjny na
 zapisanych wynikach pokazuje mapy sieci przed i po rozbudowie, tabelę
 wskaźników i krzywą wzrostu \(E\) względem dodanych kilometrów.
 
-\begin{thebibliography}{9}
-\small
-\setlength{\itemsep}{0pt}
-\bibitem{ipdc} A. Vybornova, T. Cunha, A. Gühnemann, M. Szell,
-\emph{Automated Detection of Missing Links in Bicycle Networks},
-Geographical Analysis 55(2), 2023.
-\bibitem{mehlhorn} K. Mehlhorn, \emph{A faster approximation algorithm
-for the Steiner problem in graphs}, Information Processing Letters
-27(3), 1988.
-\end{thebibliography}
+% \begin{thebibliography}{9}
+% \small
+% \setlength{\itemsep}{0pt}
+% \bibitem{ipdc} A. Vybornova, T. Cunha, A. Gühnemann, M. Szell,
+% \emph{Automated Detection of Missing Links in Bicycle Networks},
+% Geographical Analysis 55(2), 2023.
+% \bibitem{mehlhorn} K. Mehlhorn, \emph{A faster approximation algorithm
+% for the Steiner problem in graphs}, Information Processing Letters
+% 27(3), 1988.
+% \end{thebibliography}
 
 \end{document}
