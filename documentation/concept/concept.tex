@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -10,7 +10,7 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\setlength{\parskip}{0.3em}
+\setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
 
 \title{\textbf{Domykanie ścieżek rowerowych w Warszawie}\\
@@ -80,66 +80,6 @@ jednak przypisanie punktu do niewłaściwej, np. równoległej jezdni.
 Dlatego poprawność złączeń zostanie dodatkowo zweryfikowana
 na losowej próbie odcinków.
 
-% \section{Metodyka analizy danych}
-
-% \textbf{Reprezentacja sieci.} Nieskierowany graf ulic
-% \(G_{\mathrm{all}}\) (97 tys. węzłów, 4469 km, waga = długość) obejmuje
-% ulice od lokalnych wzwyż, drogi rowerowe, deptaki i strefy zamieszkania,
-% a chodniki tylko tam, gdzie pokrywają się z ZDM. Podgraf infrastruktury
-% \(G_{\mathrm{b}}\) tworzą krawędzie dopasowane do ZDM (1021 km)
-% i łączniki krótsze niż 30 m (8,6 km; przejazdy przez jezdnię, błędy
-% geometrii). \(G_{\mathrm{b}}\) ma 627 składowych, największa obejmuje
-% 65,5\% długości.
-
-% \textbf{Etap I: spójność.} Luka to najkrótsza ścieżka w
-% \(G_{\mathrm{all}}\) między dwiema składowymi \(G_{\mathrm{b}}\),
-% złożona z krawędzi bez infrastruktury. Algorytm Dijkstry uruchomiony
-% jednocześnie ze wszystkich składowych wyznacza 1136 luk między
-% sąsiednimi składowymi. Minimalne drzewo rozpinające na grafie składowych
-% (aproksymacja drzewa Steinera, koszt \(\le 2\times\) optimum
-% \cite{mehlhorn}) wybiera 626 luk o łącznej długości 130 km.
-
-% \textbf{Wskaźnik jakości.} Dla pary stacji \(p\) liczymy długość trasy
-% po infrastrukturze \(d_{\mathrm{b}}(p)\) i po całym grafie
-% \(d_{\mathrm{all}}(p)\). Wskaźnikiem głównym jest efektywność
-% \(E = \frac{1}{|P|}\sum_{p \in P} d_{\mathrm{all}}(p)/d_{\mathrm{b}}(p)
-% \in [0,1]\), gdzie składnik dla pary nieosiągalnej wynosi 0. Łączy ona
-% osiągalność i objazd; samo średnie \(D = d_{\mathrm{b}}/d_{\mathrm{all}}\)
-% rośnie po dołączeniu par z długim objazdem, choć sieć się poprawia.
-% Pomocniczo podajemy odsetek par osiągalnych, średnią i medianę \(D\)
-% oraz udział największej składowej.
-
-% \begin{center}
-% \small
-% \begin{tabular}{lrrrr}
-%     \toprule
-%     Wariant & \(E\) & Pary osiągalne & \(D\) (śr. / med.) &
-%     Największa składowa \\
-%     \midrule
-%     stan obecny & 0,413 & 61,9\% & 1,68 / 1,42 & 65,5\% \\
-%     pełna spójność (130 km) & 0,624 & 100\% & 1,83 / 1,51 & 100\% \\
-%     \bottomrule
-% \end{tabular}
-% \end{center}
-
-% Ten sam wzrost \(E\) dają już 13 luk (1,7 km) dołączających osiem
-% odciętych stacji, więc dalszą poprawę mogą dać tylko luki wewnątrz
-% składowych.
-
-% \textbf{Etap II: wybór przy budżecie.} Kandydatami są też najkrótsze
-% ścieżki bez infrastruktury między węzłami tej samej składowej. Zgodnie
-% z procedurą IPDC \cite{ipdc} odrzucamy lukę, jeśli trasa po
-% \(G_{\mathrm{b}}\) między jej końcami jest nie dłuższa niż 1,5 długości
-% luki. Luki dodajemy zachłannie według przyrostu \(E\) na kilometr,
-% przeliczając zyski po każdym kroku, do budżetu 5, 10 i 20 km;
-% w wariancie ważonym zysk uwzględnia natężenie ruchu. Wynikiem będą
-% wskaźniki przed i po, krzywa zysku względem długości oraz porównanie
-% z wariantem pełnej spójności.
-
-% \textbf{Wrażliwość.} Zbadamy próg objazdu (1,3, 1,5, 2,0), długość
-% łącznika (20, 30, 50 m) i budżet. Graf jest nieskierowany, a luki
-% prowadzimy tylko wzdłuż istniejących dróg, bez kosztu budowy.
-
 \section{Metodyka analizy danych}
 
 Analizę oparto na nieskierowanym grafie publicznej sieci drogowej
@@ -191,51 +131,33 @@ geometrii.
 
 % \section{Harmonogram, ryzyka i demonstracja}
 
-% \textbf{Harmonogram.} 14--20.12: funkcje wskaźników, wartości bazowe,
-% przypisanie przekrojów ruchu; do 3.01: luki wewnątrz składowych i wybór
-% zachłanny; 4--10.01: wrażliwość, mapy, wykresy; 11.01: zamrożenie kodu;
-% 16.01: raport i kod.
+% \subsection{Harmonogram}
 
-% \textbf{Ryzyka.} (1) Błędne dopasowanie ZDM do OSM -- ręczna kontrola
-% próby. (2) Ok. 55 km ZDM poza grafem -- ustalimy, czy to duplikaty, czy
-% braki. (3) Czas obliczeń w etapie II -- ograniczenie kandydatów i par do
-% przeliczenia. (4) Stacje leżą tylko wzdłuż dwóch linii metra -- drugi
-% zestaw OD z lokalizacji przekrojów ruchu, ważony natężeniem.
+% Prace zaplanowano na okres 14.12--16.01. Do 3.01 zostaną
+% ukończone metryki bazowe, kontrola dopasowania danych oraz
+% algorytm wyboru luk przy budżetach 5, 10 i 20 km. Do 10.01
+% powstaną analiza wrażliwości, mapy i wykresy wyników. Następnie
+% nastąpi zamrożenie kodu (11.01), przygotowanie raportu i test
+% demonstracji (do 15.01) oraz przekazanie projektu (16.01).
 
-% \textbf{Demonstracja.} Każda osoba przez ok. 5 minut omawia swoją
-% część: dane i złączenie, algorytm, ewaluację. Skrypt demonstracyjny na
-% zapisanych wynikach pokazuje mapy sieci przed i po rozbudowie, tabelę
-% wskaźników i krzywą wzrostu \(E\) względem dodanych kilometrów.
+% \subsection{Ryzyka}
 
-\section{Harmonogram, ryzyka i demonstracja}
+% Główne ryzyka obejmują błędne dopasowanie danych ZDM do OSM,
+% nieuwzględnienie ok. 55 km infrastruktury w grafie oraz wysoką
+% złożoność obliczeniową algorytmu zachłannego. Ograniczymy je
+% przez ręczną kontrolę losowej próby, weryfikację brakujących
+% odcinków i optymalizację liczby przeliczanych tras. Dodatkowym
+% ograniczeniem jest nierównomierne rozmieszczenie stacji metra,
+% dlatego ewaluację uzupełnimy o punkty pomiarowe ZDM.
 
-\subsection{Harmonogram}
+% \subsection{Scenariusz demonstracji}
 
-Prace zaplanowano na okres 14.12--16.01. Do 3.01 zostaną
-ukończone metryki bazowe, kontrola dopasowania danych oraz
-algorytm wyboru luk przy budżetach 5, 10 i 20 km. Do 10.01
-powstaną analiza wrażliwości, mapy i wykresy wyników. Następnie
-nastąpi zamrożenie kodu (11.01), przygotowanie raportu i test
-demonstracji (do 15.01) oraz przekazanie projektu (16.01).
-
-\subsection{Ryzyka}
-
-Główne ryzyka obejmują błędne dopasowanie danych ZDM do OSM,
-nieuwzględnienie ok. 55 km infrastruktury w grafie oraz wysoką
-złożoność obliczeniową algorytmu zachłannego. Ograniczymy je
-przez ręczną kontrolę losowej próby, weryfikację brakujących
-odcinków i optymalizację liczby przeliczanych tras. Dodatkowym
-ograniczeniem jest nierównomierne rozmieszczenie stacji metra,
-dlatego ewaluację uzupełnimy o punkty pomiarowe ZDM.
-
-\subsection{Scenariusz demonstracji}
-
-Demonstracja potrwa około 15 minut i zostanie podzielona między
-członków zespołu. Obejmie prezentację źródeł i dopasowania danych,
-metody wyznaczania luk oraz wyników optymalizacji. Na zapisanych
-wynikach przedstawimy mapy sieci przed i po rozbudowie dla trzech
-budżetów, tabelę wskaźników oraz krzywą efektywności. Na zakończenie
-zaprezentujemy przykładowe proponowane połączenia.
+% Demonstracja potrwa około 15 minut i zostanie podzielona między
+% członków zespołu. Obejmie prezentację źródeł i dopasowania danych,
+% metody wyznaczania luk oraz wyników optymalizacji. Na zapisanych
+% wynikach przedstawimy mapy sieci przed i po rozbudowie dla trzech
+% budżetów, tabelę wskaźników oraz krzywą efektywności. Na zakończenie
+% zaprezentujemy przykładowe proponowane połączenia.
 
 
 \end{document}
