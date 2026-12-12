@@ -1,8 +1,0 @@
-\babel@toc {polish}{}\relax 
-\contentsline {section}{\numberline {1}Dane źródłowe}{3}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Technologie ich pobierania i przechowywania}{3}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Klucz łączący dane}{6}{subsection.1.2}%
-\contentsline {section}{\numberline {2}Zdefiniowanie scenariusza użycia aplikacji}{7}{section.2}%
-\contentsline {section}{\numberline {3}Wykorzystane technologie i narzędzia}{8}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Pobieranie i przygotowanie danych}{8}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Technologie dalszej analizy i aplikacji}{8}{subsection.3.2}%

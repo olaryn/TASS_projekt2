@@ -1,0 +1,170 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[silent,polish]{babel}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Domykanie ścieżek rowerowych w Warszawie}\\
+\large Koncepcja wykonania}
+\author{Aleksandra Rynkiewicz \\
+Dominika Boguszewska \\
+Jakub Kowalczyk}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Cel i zakres}
+
+Celem projektu jest zaproponowanie brakujących odcinków warszawskiej
+sieci rowerowej tak, aby uzyskać graf spójny i poprawić wskaźnik
+jakości sieci, czyli skrócić trasy rowerowe między wybranymi punktami
+względem tras po całej sieci ulic. Analiza obejmuje Warszawę
+w granicach administracyjnych, a punktami odniesienia są 38 stacji
+metra (703 pary źródło-cel). Dane o natężeniu ruchu rowerowego
+posłużą jako waga w ocenie odcinków. 
+
+\section{Źródła danych i technologie}
+
+W projekcie wykorzystano cztery źródła danych dotyczące infrastruktury i ruchu rowerowego 
+w Warszawie. Ewidencję infrastruktury rowerowej ZDM pobrano z repozytorium 
+\href{https://github.com/openstreetmap-polska/Warszawskie_dane_rowerowe/tree/main/rowery_wawa}{Warszawskie dane rowerowe}
+w formacie Shapefile, a następnie przetworzono do GeoJSON. Do odczytu danych 
+wykorzystano bibliotekę pyshp, a do transformacji współrzędnych z EPSG:2178 do EPSG:4326 
+pyproj. Publiczną sieć drogową oraz lokalizacje stacji metra pobrano z OpenStreetMap za 
+pomocą biblioteki OSMnx, korzystającej z usługi Overpass. Graf sieci zapisano w formacie 
+GraphML, a stacje metra w GeoJSON. Dane o natężeniu ruchu rowerowego ZDM 2026 pozyskano z 
+usługi \href{https://zdm-warszawa.maps.arcgis.com/apps/dashboards/06a20e0cc21e4224ad4d1df72b33629b}{ArcGIS REST API},
+wykorzystując moduły Pythona urllib i json, a wybrane atrybuty i 
+współrzędne zapisano do pliku CSV.
+
+Do wizualizacji danych i wyników wykorzystano bibliotekę Matplotlib. Złączenie danych
+wykonano w GeoPandas i Shapely, a do operacji na grafach, badania spójności sieci
+i wyznaczania tras wykorzystano NetworkX. Do prezentacji wyników na interaktywnej mapie,
+wraz z filtrami i tabelami, planowane jest wykorzystanie Streamlit. Dane i wyniki
+przechowujemy w repozytorium Git: warstwy wejściowe w GeoJSON, tabele w CSV, a połączoną
+sieć (krawędzie i węzły z atrybutami infrastruktury i numerem składowej) w jednym pliku
+GeoPackage. Surowy graf OSM w formacie GraphML przechowujemy przez Git LFS.
+
+\section{Klucz łączący dane}
+
+Zbiory nie mają wspólnego identyfikatora, jedyną wspólną cechą jest położenie, 
+dlatego dane łączymy przestrzennie w układzie metrycznym EPSG:2180. Każde złączenie
+ma próg odległości, ponieważ geometrie z różnych źródeł nie pokrywają się
+dokładnie.
+
+Odcinki ZDM próbkowano co 5 m, a punkty przypisywano do najbliższych
+krawędzi OSM w promieniu 15 m. Krawędź uznawano za infrastrukturę
+rowerową, jeśli przypisane punkty pokrywały co najmniej 50\% jej
+długości. W ten sposób przypisano do krawędzi OSM 99,75\% długości ZDM
+(ok. 1076 km). Graf infrastruktury rowerowej ma
+1021 km; ok. 55 km ewidencji nie trafia do grafu (zob. p.~4.4).
+
+Każdą stację metra przypisano do dwóch węzłów w promieniu 300 m:
+najbliższego węzła \(G_{\mathrm{all}}\), od którego liczymy
+\(d_{\mathrm{all}}\) (mediana odległości 18 m, maks. 64 m), oraz
+najbliższego węzła \(G_{\mathrm{b}}\), od którego liczymy
+\(d_{\mathrm{b}}\) (mediana 23 m, maks. 180 m). W obu przypadkach
+przypisano wszystkie 38 stacji. Przekroje pomiarowe
+przypisano natomiast do najbliższych krawędzi w promieniu 50 m:
+90 z 91 dla grafu \(G_{\mathrm{all}}\) oraz 85 z 91 dla
+\(G_{\mathrm{b}}\).
+
+Próbkowanie ogranicza wpływ różnic w podziale odcinków między
+zbiorami ZDM i OSM. Mimo wysokiego poziomu dopasowania możliwe jest
+jednak przypisanie punktu do niewłaściwej, np. równoległej jezdni.
+Dlatego poprawność złączeń zostanie dodatkowo zweryfikowana
+na losowej próbie odcinków.
+
+\section{Metodyka analizy danych}
+
+Analizę oparto na nieskierowanym grafie publicznej sieci drogowej
+\(G_{\mathrm{all}}\), obejmującym ulice, drogi rowerowe i wybrane
+ciągi piesze. Graf zawiera ok. 97 tys. węzłów i 4469 km dróg.
+Jego podgraf \(G_{\mathrm{b}}\) reprezentuje infrastrukturę rowerową
+ZDM (1021 km) oraz krótkie łączniki do 30~m, które eliminują
+niewielkie przerwy w geometrii sieci.
+
+\subsection{Etap I: uzyskanie spójności sieci}
+
+Graf \(G_{\mathrm{b}}\) początkowo składa się z 627 spójnych składowych,
+z których największa obejmuje 65,5\% infrastruktury. Luki wyznaczane
+są jako najkrótsze ścieżki bez infrastruktury między sąsiednimi
+składowymi, z wykorzystaniem algorytmu Dijkstry. Następnie wybieramy
+je za pomocą minimalnego drzewa rozpinającego grafu składowych.
+Otrzymujemy 626 połączeń o łącznej długości 130 km.
+
+\subsection{Wskaźnik jakości sieci}
+
+Jakość sieci oceniamy na podstawie 703 par źródło-cel (OD)
+utworzonych z 38 stacji metra. Dla każdej pary porównujemy
+najkrótsze trasy w \(G_{\mathrm{b}}\) i \(G_{\mathrm{all}}\),
+wyznaczając wskaźnik objazdu
+\(D = d_{\mathrm{b}}/d_{\mathrm{all}}\).
+Wykorzystujemy odsetek osiągalnych par, średnią i medianę wskaźnika
+\(D\) oraz udział infrastruktury należącej do największej składowej.
+
+\subsection{Etap II: optymalizacja przy ograniczonym budżecie}
+
+Zbiór kandydatów rozszerzamy o połączenia wewnątrz składowych,
+odrzucając te, dla których istniejąca trasa jest krótsza niż
+1,5 długości proponowanej luki. Zysk połączenia określa poprawa
+osiągalności i wskaźnika objazdu dla wszystkich par OD. W wariancie
+ważonym uwzględniamy również natężenie ruchu rowerowego z pomiarów
+ZDM. Połączenia wybieramy zachłannie według stosunku zysku do
+długości, przy budżetach 5, 10 i 20 km.
+
+\subsection{Analiza wrażliwości i ograniczenia}
+
+Sprawdzimy wpływ progu objazdu (1,3; 1,5; 2,0), maksymalnej długości
+łączników (20, 30, 50 m) i dostępnego budżetu. Analiza wykorzystuje
+graf nieskierowany, zatem nie uwzględnia kierunkowości ruchu.
+Proponowane połączenia prowadzone są wyłącznie wzdłuż istniejących
+dróg OSM, bez uwzględnienia kosztów budowy i warunków technicznych.
+Ponadto ok. 55 km ewidencji ZDM nie zostało uwzględnione w grafie
+z powodu położenia poza jego główną częścią lub nakładania się
+geometrii.
+
+% \section{Harmonogram, ryzyka i demonstracja}
+
+% \subsection{Harmonogram}
+
+% Prace zaplanowano na okres 14.12--16.01. Do 3.01 zostaną
+% ukończone metryki bazowe, kontrola dopasowania danych oraz
+% algorytm wyboru luk przy budżetach 5, 10 i 20 km. Do 10.01
+% powstaną analiza wrażliwości, mapy i wykresy wyników. Następnie
+% nastąpi zamrożenie kodu (11.01), przygotowanie raportu i test
+% demonstracji (do 15.01) oraz przekazanie projektu (16.01).
+
+% \subsection{Ryzyka}
+
+% Główne ryzyka obejmują błędne dopasowanie danych ZDM do OSM,
+% nieuwzględnienie ok. 55 km infrastruktury w grafie oraz wysoką
+% złożoność obliczeniową algorytmu zachłannego. Ograniczymy je
+% przez ręczną kontrolę losowej próby, weryfikację brakujących
+% odcinków i optymalizację liczby przeliczanych tras. Dodatkowym
+% ograniczeniem jest nierównomierne rozmieszczenie stacji metra,
+% dlatego ewaluację uzupełnimy o punkty pomiarowe ZDM.
+
+% \subsection{Scenariusz demonstracji}
+
+% Demonstracja potrwa około 15 minut i zostanie podzielona między
+% członków zespołu. Obejmie prezentację źródeł i dopasowania danych,
+% metody wyznaczania luk oraz wyników optymalizacji. Na zapisanych
+% wynikach przedstawimy mapy sieci przed i po rozbudowie dla trzech
+% budżetów, tabelę wskaźników oraz krzywą efektywności. Na zakończenie
+% zaprezentujemy przykładowe proponowane połączenia.
+
+
+\end{document}
