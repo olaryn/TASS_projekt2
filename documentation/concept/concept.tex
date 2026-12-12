@@ -49,11 +49,13 @@ usługi \href{https://zdm-warszawa.maps.arcgis.com/apps/dashboards/06a20e0cc21e4
 wykorzystując moduły Pythona urllib i json, a wybrane atrybuty i 
 współrzędne zapisano do pliku CSV.
 
-Do wizualizacji danych i wyników wykorzystano bibliotekę Matplotlib. W dalszej analizie 
-planowane jest zastosowanie NetworkX do operacji na grafach, badania spójności sieci i 
-wyznaczania tras, natomiast do prezentacji wyników na interaktywnej mapie, wraz z filtrami 
-i tabelami, planowane jest wykorzystanie Streamlit. Dane i wyniki pośrednie przechowywane 
-są lokalnie w formatach GeoJSON, GraphML i CSV.
+Do wizualizacji danych i wyników wykorzystano bibliotekę Matplotlib. Złączenie danych
+wykonano w GeoPandas i Shapely, a do operacji na grafach, badania spójności sieci
+i wyznaczania tras wykorzystano NetworkX. Do prezentacji wyników na interaktywnej mapie,
+wraz z filtrami i tabelami, planowane jest wykorzystanie Streamlit. Dane i wyniki
+przechowujemy w repozytorium Git: warstwy wejściowe w GeoJSON, tabele w CSV, a połączoną
+sieć (krawędzie i węzły z atrybutami infrastruktury i numerem składowej) w jednym pliku
+GeoPackage. Surowy graf OSM w formacie GraphML przechowujemy przez Git LFS.
 
 \section{Klucz łączący dane}
 
@@ -65,11 +67,16 @@ dokładnie.
 Odcinki ZDM próbkowano co 5 m, a punkty przypisywano do najbliższych
 krawędzi OSM w promieniu 15 m. Krawędź uznawano za infrastrukturę
 rowerową, jeśli przypisane punkty pokrywały co najmniej 50\% jej
-długości. W ten sposób przypisano 99,75\% długości ZDM, uzyskując
-graf infrastruktury rowerowej o długości 1021 km.
+długości. W ten sposób przypisano do krawędzi OSM 99,75\% długości ZDM
+(ok. 1076 km). Graf infrastruktury rowerowej ma
+1021 km; ok. 55 km ewidencji nie trafia do grafu (zob. p.~4.4).
 
-Stacje metra przypisano do najbliższych węzłów grafu w promieniu
-300 m (38 z 38 stacji, mediana odległości 23 m, maks. 180 m). Przekroje pomiarowe
+Każdą stację metra przypisano do dwóch węzłów w promieniu 300 m:
+najbliższego węzła \(G_{\mathrm{all}}\), od którego liczymy
+\(d_{\mathrm{all}}\) (mediana odległości 18 m, maks. 64 m), oraz
+najbliższego węzła \(G_{\mathrm{b}}\), od którego liczymy
+\(d_{\mathrm{b}}\) (mediana 23 m, maks. 180 m). W obu przypadkach
+przypisano wszystkie 38 stacji. Przekroje pomiarowe
 przypisano natomiast do najbliższych krawędzi w promieniu 50 m:
 90 z 91 dla grafu \(G_{\mathrm{all}}\) oraz 85 z 91 dla
 \(G_{\mathrm{b}}\).
