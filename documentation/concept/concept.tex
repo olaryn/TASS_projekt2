@@ -37,25 +37,25 @@ posłużą jako waga w ocenie odcinków.
 
 \section{Źródła danych i technologie}
 
-W projekcie wykorzystano cztery źródła danych dotyczące infrastruktury i ruchu rowerowego 
-w Warszawie. Ewidencję infrastruktury rowerowej ZDM pobrano z repozytorium 
+W projekcie wykorzystamy cztery źródła danych dotyczące infrastruktury i ruchu rowerowego 
+w Warszawie. Ewidencję infrastruktury rowerowej ZDM pobierzemy z repozytorium 
 \href{https://github.com/openstreetmap-polska/Warszawskie_dane_rowerowe/tree/main/rowery_wawa}{Warszawskie dane rowerowe}
-w formacie Shapefile, a następnie przetworzono do GeoJSON. Do odczytu danych 
-wykorzystano bibliotekę pyshp, a do transformacji współrzędnych z EPSG:2178 do EPSG:4326 
-pyproj. Publiczną sieć drogową oraz lokalizacje stacji metra pobrano z OpenStreetMap za 
-pomocą biblioteki OSMnx, korzystającej z usługi Overpass. Graf sieci zapisano w formacie 
-GraphML, a stacje metra w GeoJSON. Dane o natężeniu ruchu rowerowego ZDM 2026 pozyskano z 
+w formacie Shapefile, a następnie przetworzymy do GeoJSON. Do odczytu danych 
+wykorzystamy bibliotekę pyshp, a do transformacji współrzędnych z EPSG:2178 do EPSG:4326 
+pyproj. Publiczną sieć drogową oraz lokalizacje stacji metra pobierzemy z OpenStreetMap za 
+pomocą biblioteki OSMnx, korzystającej z usługi Overpass. Graf sieci zapiszemy w formacie 
+GraphML, a stacje metra w GeoJSON. Dane o natężeniu ruchu rowerowego ZDM 2026 pozyskamy z 
 usługi \href{https://zdm-warszawa.maps.arcgis.com/apps/dashboards/06a20e0cc21e4224ad4d1df72b33629b}{ArcGIS REST API},
 wykorzystując moduły Pythona urllib i json, a wybrane atrybuty i 
-współrzędne zapisano do pliku CSV.
+współrzędne zapiszemy do pliku CSV.
 
-Do wizualizacji danych i wyników wykorzystano bibliotekę Matplotlib. Złączenie danych
-wykonano w GeoPandas i Shapely, a do operacji na grafach, badania spójności sieci
-i wyznaczania tras wykorzystano NetworkX. Do prezentacji wyników na interaktywnej mapie,
-wraz z filtrami i tabelami, planowane jest wykorzystanie Streamlit. Dane i wyniki
-przechowujemy w repozytorium Git: warstwy wejściowe w GeoJSON, tabele w CSV, a połączoną
+Do wizualizacji danych i wyników wykorzystamy bibliotekę Matplotlib. Złączenie danych
+wykonamy w GeoPandas i Shapely, a do operacji na grafach, badania spójności sieci
+i wyznaczania tras wykorzystamy NetworkX. Do prezentacji wyników na interaktywnej mapie,
+wraz z filtrami i tabelami, planujemy wykorzystać Streamlit. Dane i wyniki
+będziemy przechowywać w repozytorium Git: warstwy wejściowe w GeoJSON, tabele w CSV, a połączoną
 sieć (krawędzie i węzły z atrybutami infrastruktury i numerem składowej) w jednym pliku
-GeoPackage. Surowy graf OSM w formacie GraphML przechowujemy przez Git LFS.
+GeoPackage. Surowy graf OSM w formacie GraphML będziemy przechowywać przez Git LFS.
 
 \section{Klucz łączący dane}
 
@@ -64,32 +64,32 @@ dlatego dane łączymy przestrzennie w układzie metrycznym EPSG:2180. Każde z�
 ma próg odległości, ponieważ geometrie z różnych źródeł nie pokrywają się
 dokładnie.
 
-Odcinki ZDM próbkowano co 5 m, a punkty przypisywano do najbliższych
-krawędzi OSM w promieniu 15 m. Krawędź uznawano za infrastrukturę
-rowerową, jeśli przypisane punkty pokrywały co najmniej 50\% jej
-długości. W ten sposób przypisano do krawędzi OSM 99,75\% długości ZDM
-(ok. 1076 km). Graf infrastruktury rowerowej ma
+Odcinki ZDM będziemy próbkować co 5 m, a punkty przypisywać do najbliższych
+krawędzi OSM w promieniu 15 m. Krawędź uznamy za infrastrukturę
+rowerową, jeśli przypisane punkty pokryją co najmniej 50\% jej
+długości. Wstępne obliczenia pokazują, że w ten sposób do krawędzi OSM
+trafia 99,75\% długości ZDM (ok. 1076 km). Graf infrastruktury rowerowej ma
 1021 km; ok. 55 km ewidencji nie trafia do grafu (zob. p.~4.4).
 
-Każdą stację metra przypisano do dwóch węzłów w promieniu 300 m:
+Każdą stację metra przypiszemy do dwóch węzłów w promieniu 300 m:
 najbliższego węzła \(G_{\mathrm{all}}\), od którego liczymy
 \(d_{\mathrm{all}}\) (mediana odległości 18 m, maks. 64 m), oraz
 najbliższego węzła \(G_{\mathrm{b}}\), od którego liczymy
-\(d_{\mathrm{b}}\) (mediana 23 m, maks. 180 m). W obu przypadkach
-przypisano wszystkie 38 stacji. Przekroje pomiarowe
-przypisano natomiast do najbliższych krawędzi w promieniu 50 m:
-90 z 91 dla grafu \(G_{\mathrm{all}}\) oraz 85 z 91 dla
+\(d_{\mathrm{b}}\) (mediana 23 m, maks. 180 m). Według wstępnych obliczeń w obu przypadkach
+przypisanie obejmie wszystkie 38 stacji. Przekroje pomiarowe
+przypiszemy natomiast do najbliższych krawędzi w promieniu 50 m:
+wstępnie 90 z 91 dla grafu \(G_{\mathrm{all}}\) oraz 85 z 91 dla
 \(G_{\mathrm{b}}\).
 
 Próbkowanie ogranicza wpływ różnic w podziale odcinków między
 zbiorami ZDM i OSM. Mimo wysokiego poziomu dopasowania możliwe jest
 jednak przypisanie punktu do niewłaściwej, np. równoległej jezdni.
-Dlatego poprawność złączeń zostanie dodatkowo zweryfikowana
+Dlatego poprawność złączeń dodatkowo zweryfikujemy
 na losowej próbie odcinków.
 
 \section{Metodyka analizy danych}
 
-Analizę oparto na nieskierowanym grafie publicznej sieci drogowej
+Analizę oprzemy na nieskierowanym grafie publicznej sieci drogowej
 \(G_{\mathrm{all}}\), obejmującym ulice, drogi rowerowe i wybrane
 ciągi piesze. Graf zawiera ok. 97 tys. węzłów i 4469 km dróg.
 Jego podgraf \(G_{\mathrm{b}}\) reprezentuje infrastrukturę rowerową
@@ -132,7 +132,7 @@ Sprawdzimy wpływ progu objazdu (1,3; 1,5; 2,0), maksymalnej długości
 graf nieskierowany, zatem nie uwzględnia kierunkowości ruchu.
 Proponowane połączenia prowadzone są wyłącznie wzdłuż istniejących
 dróg OSM, bez uwzględnienia kosztów budowy i warunków technicznych.
-Ponadto ok. 55 km ewidencji ZDM nie zostało uwzględnione w grafie
+Ponadto ok. 55 km ewidencji ZDM nie trafia do grafu
 z powodu położenia poza jego główną częścią lub nakładania się
 geometrii.
 
