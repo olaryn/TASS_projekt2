@@ -53,11 +53,6 @@ współrzędne zapiszemy do pliku CSV.
 Do wizualizacji danych i wyników wykorzystamy bibliotekę Matplotlib. Złączenie danych
 wykonamy w GeoPandas i Shapely, a do operacji na grafach, badania spójności sieci
 i wyznaczania tras wykorzystamy NetworkX. 
-% Dane i wyniki
-% będziemy przechowywać w repozytorium Git: warstwy wejściowe w GeoJSON, tabele w CSV, a połączoną
-% sieć (krawędzie i węzły z atrybutami infrastruktury i numerem składowej) w jednym pliku
-% GeoPackage. Surowy graf OSM w formacie GraphML będziemy przechowywać przez Git LFS.
-
 \section{Klucz łączący dane}
 
 Zbiory nie mają wspólnego identyfikatora, jedyną wspólną cechą jest położenie, 
@@ -139,36 +134,5 @@ ruchu. Proponowane luki poprowadzimy wyłącznie wzdłuż istniejących
 dróg OSM, bez uwzględnienia kosztów budowy i warunków technicznych.
 Sprawdzimy też, jaka część ewidencji ZDM nie trafi do grafu, na
 przykład z powodu położenia poza główną częścią sieci ulic.
-
-% \section{Harmonogram, ryzyka i demonstracja}
-
-% \subsection{Harmonogram}
-
-% Prace zaplanowano na okres 14.12--16.01. Do 3.01 zostaną
-% ukończone metryki bazowe, kontrola dopasowania danych oraz
-% algorytm wyboru luk przy budżetach 5, 10 i 20 km. Do 10.01
-% powstaną analiza wrażliwości, mapy i wykresy wyników. Następnie
-% nastąpi zamrożenie kodu (11.01), przygotowanie raportu i test
-% demonstracji (do 15.01) oraz przekazanie projektu (16.01).
-
-% \subsection{Ryzyka}
-
-% Główne ryzyka obejmują błędne dopasowanie danych ZDM do OSM,
-% nieuwzględnienie ok. 55 km infrastruktury w grafie oraz wysoką
-% złożoność obliczeniową algorytmu zachłannego. Ograniczymy je
-% przez ręczną kontrolę losowej próby, weryfikację brakujących
-% odcinków i optymalizację liczby przeliczanych tras. Dodatkowym
-% ograniczeniem jest nierównomierne rozmieszczenie stacji metra,
-% dlatego ewaluację uzupełnimy o punkty pomiarowe ZDM.
-
-% \subsection{Scenariusz demonstracji}
-
-% Demonstracja potrwa około 15 minut i zostanie podzielona między
-% członków zespołu. Obejmie prezentację źródeł i dopasowania danych,
-% metody wyznaczania luk oraz wyników optymalizacji. Na zapisanych
-% wynikach przedstawimy mapy sieci przed i po rozbudowie dla trzech
-% budżetów, tabelę wskaźników oraz krzywą efektywności. Na zakończenie
-% zaprezentujemy przykładowe proponowane połączenia.
-
 
 \end{document}
